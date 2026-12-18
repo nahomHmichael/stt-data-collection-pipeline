@@ -2,9 +2,13 @@ name: Offline speech metadata replay
 on: [push, pull_request]
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   replay:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -14,5 +18,12 @@ jobs:
       - run: ruff check speech_metadata.py test_speech_metadata.py
       - run: python -m unittest test_speech_metadata -v
       - run: |
-          python speech_metadata.py fixtures/speech_metadata.jsonl build/demo.sqlite
-          python speech_metadata.py fixtures/speech_metadata.jsonl build/demo.sqlite
+          python speech_metadata.py fixtures/speech_metadata.jsonl build/demo.sqlite >> counts.jsonl
+          python speech_metadata.py fixtures/speech_metadata.jsonl build/demo.sqlite >> counts.jsonl
+      - name: Save verified demo output
+        uses: actions/upload-artifact@v4
+        with:
+          name: stt-demo
+          path: counts.jsonl
+          if-no-files-found: error
+          retention-days: 7
