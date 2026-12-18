@@ -10,6 +10,15 @@ python speech_metadata.py fixtures/speech_metadata.jsonl build/demo.sqlite
 
 A fresh catalog accepts two records, skips one duplicate and rejects one row. Repeating the batch inserts zero rows. All examples are synthetic metadata. No speaker recordings or audio are included in this fixture.
 
+```mermaid
+flowchart LR
+  JSONL --> Validation --> Identity
+  Identity --> Recordings
+  Identity --> Duplicates
+  Identity --> Rejects
+  Validation --> Rejects
+```
+
 ## Operator runbook
 
 - Supply UTF-8 JSON Lines with exactly the six fields in the fixture. IDs and transcripts must be nonblank (120 and 5000 characters maximum). Language uses two or three lowercase letters. Duration is an integer from 1 to 600000 ms.

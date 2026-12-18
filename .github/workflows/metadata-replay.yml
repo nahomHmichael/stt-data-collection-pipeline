@@ -10,6 +10,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: pip install ruff==0.17.6
+      - run: ruff check speech_metadata.py test_speech_metadata.py
       - run: python -m unittest test_speech_metadata -v
       - run: |
           python speech_metadata.py fixtures/speech_metadata.jsonl build/demo.sqlite
