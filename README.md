@@ -1,3 +1,24 @@
+# Speech metadata replay
+
+This fork adds an offline SQLite ingestion path to the [team project](https://github.com/create-speech-to-text-pipeline/pipeline). The distributed stack and contributor credits below describe the original work. The replay runs independently with Python 3.11+.
+
+```sh
+python -m unittest test_speech_metadata -v
+python speech_metadata.py fixtures/speech_metadata.jsonl build/demo.sqlite
+python speech_metadata.py fixtures/speech_metadata.jsonl build/demo.sqlite
+```
+
+A fresh catalog accepts two records, skips one duplicate and rejects one row. Repeating the batch inserts zero rows. All examples are synthetic metadata. No speaker recordings or audio are included in this fixture.
+
+## Operator runbook
+
+- Supply UTF-8 JSON Lines with exactly the six fields in the fixture. IDs and transcripts must be nonblank (120 and 5000 characters maximum). Language uses two or three lowercase letters. Duration is an integer from 1 to 600000 ms.
+- Synthetic records require `not_applicable` consent. For `consented_recording`, independently verify permission and scope before setting `granted`. The importer checks labels only. Keep real transcripts and catalogs in access-controlled storage.
+- Read the JSON counts after each run. Row errors allow valid rows to commit. Inspect `SELECT line_number, reason, digest FROM rejects` in SQLite. Match the line and SHA-256 of its decoded text with normalized newlines to the source. The audit table deduplicates identical errors across runs.
+- Correct invalid input and replay. The first valid payload owns each ID. Investigate conflicting IDs before correcting the source. Changes to existing records require separate review. A decoding or database failure rolls back the batch. Check encoding, available disk space and competing writers before retrying.
+
+---
+
 ![Logo](./img/logo.png)
 
 # Speech-to-Text Data Collection

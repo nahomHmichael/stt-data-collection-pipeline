@@ -1,0 +1,4 @@
+{"record_id":"demo-001","language":"am","duration_ms":1250,"transcript":"Synthetic transcript A","provenance":"synthetic","consent":"not_applicable"}
+{"record_id":"demo-002","language":"am","duration_ms":1890,"transcript":"Synthetic transcript B","provenance":"synthetic","consent":"not_applicable"}
+{"record_id":"demo-002","language":"am","duration_ms":1890,"transcript":"Synthetic transcript B","provenance":"synthetic","consent":"not_applicable"}
+{"record_id":"demo-reject","language":"am","duration_ms":-1,"transcript":"Invalid duration","provenance":"synthetic","consent":"not_applicable"}

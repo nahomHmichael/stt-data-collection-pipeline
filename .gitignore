@@ -129,3 +129,6 @@ dmypy.json
 .pyre/
 airflow/logs/
 airflow/data/
+
+/build/
+__pycache__/
